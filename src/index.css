@@ -1,0 +1,226 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background-color: #080808;
+    color: #F5F5F0;
+    overflow-x: hidden;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .font-anton {
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Brutalist Hard Shadows & Borders */
+.brutal-border {
+  border: 2px solid #000000;
+}
+
+.brutal-border-light {
+  border: 2px solid #262626;
+}
+
+.brutal-border-yellow {
+  border: 2px solid #FFD100;
+}
+
+.brutal-border-red {
+  border: 2px solid #C81E1E;
+}
+
+.brutal-shadow {
+  box-shadow: 4px 4px 0px #000000;
+}
+
+.brutal-shadow-sm {
+  box-shadow: 2px 2px 0px #000000;
+}
+
+.brutal-shadow-yellow {
+  box-shadow: 4px 4px 0px #FFD100;
+}
+
+.brutal-shadow-red {
+  box-shadow: 4px 4px 0px #C81E1E;
+}
+
+.brutal-shadow-white {
+  box-shadow: 4px 4px 0px #F5F5F0;
+}
+
+.brutal-btn {
+  transition: transform 0.05s ease, box-shadow 0.05s ease;
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #000000 !important;
+}
+
+/* Tactical Grid & Scanline Backgrounds */
+.tactical-grid {
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+}
+
+.tactical-grid-yellow {
+  background-size: 24px 24px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 209, 0, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 209, 0, 0.04) 1px, transparent 1px);
+}
+
+/* Atmospheric Blood Drips & Drops Background */
+.blood-bg-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  opacity: 0.85;
+}
+
+.blood-drop {
+  position: absolute;
+  background: radial-gradient(circle, #8B0000 0%, #4A0000 60%, transparent 100%);
+  border-radius: 50%;
+  filter: blur(1px);
+}
+
+.blood-drip-top {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 24px;
+  background: linear-gradient(180deg, rgba(139, 0, 0, 0.25) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+.blood-splatter {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.18;
+}
+
+.hazard-stripes {
+  background: repeating-linear-gradient(
+    -45deg,
+    #FFD100,
+    #FFD100 10px,
+    #0A0A0A 10px,
+    #0A0A0A 20px
+  );
+}
+
+.hazard-stripes-red {
+  background: repeating-linear-gradient(
+    -45deg,
+    #8B0000,
+    #8B0000 10px,
+    #0A0A0A 10px,
+    #0A0A0A 20px
+  );
+}
+
+/* Stamped Stamp Badges */
+.stamp-classified {
+  border: 3px solid #C81E1E;
+  color: #FF4D4D;
+  background-color: rgba(200, 30, 30, 0.1);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  transform: rotate(-3deg);
+  display: inline-block;
+  padding: 3px 10px;
+  user-select: none;
+}
+
+.stamp-verified {
+  border: 2px solid #FFD100;
+  color: #FFD100;
+  background-color: rgba(255, 209, 0, 0.08);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  display: inline-block;
+  padding: 3px 8px;
+  user-select: none;
+}
+
+/* Custom Tactical Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0E0E0E;
+  border-left: 1px solid #1E1E1E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2A2A2A;
+  border: 1px solid #000000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFD100;
+}
+
+/* Pulse keyframes */
+@keyframes critical-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(200, 30, 30, 0.6);
+    border-color: #C81E1E;
+  }
+  50% {
+    box-shadow: 0 0 16px 4px rgba(200, 30, 30, 0.85);
+    border-color: #ff4d4d;
+  }
+}
+
+.animate-critical-pulse {
+  animation: critical-pulse 1.8s infinite;
+}
+
+@keyframes yellow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 209, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 14px 3px rgba(255, 209, 0, 0.7);
+  }
+}
+
+.animate-yellow-pulse {
+  animation: yellow-pulse 2s infinite;
+}
+
+@keyframes blood-drip {
+  0% {
+    transform: translateY(-5px);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translateY(0px);
+    opacity: 0.4;
+  }
+  100% {
+    transform: translateY(-5px);
+    opacity: 0.2;
+  }
+}
+
+.animate-blood-slow {
+  animation: blood-drip 6s ease-in-out infinite;
+}
